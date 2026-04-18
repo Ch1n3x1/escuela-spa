@@ -1,59 +1,55 @@
-# EscuelaSpa
+# 🎓 Escuela SPA - Sistema de Gestión Educativa
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+¡Bienvenido a **Escuela SPA**! Una aplicación web moderna construida con **Angular** para la administración centralizada de instituciones educativas. Este proyecto implementa una arquitectura robusta, seguridad por roles y gestión de estado reactiva.
 
-## Development server
+## 🚀 Características Principales
 
-To start a local development server, run:
+* **🔐 Seguridad JWT:** Autenticación completa con manejo de tokens.
+* **👥 Control de Accesos:** Rutas protegidas por Guards según el rol (Admin, Estudiante, Profesor).
+* **📚 Gestión Académica:** CRUD completo de cursos y usuarios.
+* **📝 Sistema de Matrículas:** Inscripción de cursos en tiempo real utilizando **Angular Signals**.
+* **📊 Dashboard Dinámico:** Estadísticas actualizadas y persistencia de datos mediante LocalStorage.
+* **⚡ Carga Optimizada:** Implementación de **Lazy Loading** para un rendimiento superior.
 
-```bash
-ng serve
-```
+## 🛠️ Tecnologías Utilizadas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+* **Frontend:** Angular (Standalone Components)
+* **Estilos:** CSS3 Moderno (Flexbox / Grid)
+* **Estado:** Angular Signals & RxJS
+* **Backend Simulado:** JSON Server (REST API)
+* **Seguridad:** AuthGuards & Interceptors
 
-## Code scaffolding
+## 📋 Requisitos Previos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Antes de comenzar, asegúrate de tener instalado:
+* [Node.js](https://nodejs.org/) (Versión 18 o superior)
+* [Angular CLI](https://angular.io/cli) (`npm install -g @angular/cli`)
 
-```bash
-ng generate component component-name
-```
+## ⚙️ Instalación y Configuración
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+1. **Clonar el repositorio:**
+   git clone [https://github.com/Ch1n3x1/escuela-spa.git](https://github.com/Ch1n3x1/escuela-spa.git)
+   cd escuela-spa
+Instalar dependencias:npm install
+Configurar el servidor de datos (Backend):Este proyecto utiliza un servidor mock para la API. En una terminal aparte, ejecuta:npm run api
+Nota: Esto levantará el servidor en http://localhost:3000Levantar la aplicación (Frontend):En la terminal principal, ejecuta:ng serve
+Accede a la app en: http://localhost:4200🔑
+Credenciales de Prueba Rol Usuario:
+Administrador: admin@escuela.edu Contraseña : 123
+Estudiante: Diego@escuela.edu Contraseña : 123
+Profesor: profe@escuela.edu Contraseña : 123
+📁 Estructura del ProyectoPlaintextsrc/app/
+├── core/          # Guards, Interceptors y Servicios Globales
+├── features/      # Módulos de carga perezosa (Auth, Dashboard, Cursos, Usuarios)
+├── shared/        # Componentes comunes (Sidebar), Directivas y Pipes
+└── app.routes.ts  # Configuración jerárquica de rutas
+Desarrollado con ❤️ para el Proyecto Final de Interfaces.
+---
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 💡 Pasos finales para tu GitHub:
+1. **Crea el archivo:** En VS Code, crea un archivo llamado `README.md` (todo en mayúsculas) en la carpeta raíz de tu proyecto.
+2. **Pega el contenido:** Pega el bloque de arriba y guarda.
+3. **Sube los cambios:**
+   git add README.md
+   git commit -m "docs: agregar README detallado"
+   git push origin main
