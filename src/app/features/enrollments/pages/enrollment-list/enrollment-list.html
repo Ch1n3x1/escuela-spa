@@ -1,0 +1,33 @@
+<div class="top-bar">
+  <strong>Mis Matrículas</strong>
+</div>
+
+<div class="card">
+  <h2>Cursos Matriculados</h2>
+  <p class="subtitle">Aquí puedes gestionar las materias en las que te has inscrito.</p>
+
+  <div *ngIf="myEnrollments.length === 0" style="padding: 20px; text-align: center; color: #6b7280;">
+    No tienes cursos matriculados actualmente.
+  </div>
+
+  <table class="modern-table" *ngIf="myEnrollments.length > 0">
+    <thead>
+      <tr>
+        <th>Curso</th>
+        <th>Descripción</th>
+        <th style="text-align: center;">Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of myEnrollments">
+        <td style="font-weight: 600;">{{ item.title }}</td>
+        <td>{{ item.description }}</td>
+        <td style="text-align: center;">
+          <button (click)="remove(item.id)" class="btn-delete-simple">
+            ❌ Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

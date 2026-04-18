@@ -1,0 +1,92 @@
+<div class="top-bar">
+  <div class="top-bar-title">
+    <strong style="font-size: 1.1rem; color: #111827;">Gestión de Cursos</strong>
+  </div>
+  <div class="top-bar-info">
+    <span>Rol actual: <strong style="color: #2563eb; text-transform: capitalize;">{{ userRole }}</strong></span>
+  </div>
+</div>
+
+<div *ngIf="canEdit" class="card" style="border-top: 4px solid #2563eb;">
+  <h3 style="margin-top: 0; margin-bottom: 20px; color: #111827;">
+    {{ editingId ? '✏️ Editar Curso' : '✨ Crear Nuevo Curso' }}
+  </h3>
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end;">
+    <div>
+      <label style="display:block; font-size: 0.8rem; color: #6b7280; margin-bottom: 5px;">Título del Curso</label>
+      <input type="text" [(ngModel)]="newCourse.title" class="input-field" style="max-width: none;" placeholder="Ej: Angular Pro">
+    </div>
+    
+    <div>
+      <label style="display:block; font-size: 0.8rem; color: #6b7280; margin-bottom: 5px;">Descripción</label>
+      <input type="text" [(ngModel)]="newCourse.description" class="input-field" style="max-width: none;" placeholder="Descripción breve">
+    </div>
+
+    <div>
+      <label style="display:block; font-size: 0.8rem; color: #6b7280; margin-bottom: 5px;">Estado</label>
+      <select [(ngModel)]="newCourse.status" class="input-field" style="max-width: none;">
+        <option value="Activo">Activo</option>
+        <option value="Inactivo">Inactivo</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <button (click)="saveCourse()" class="btn-primary" style="flex: 1;">
+        {{ editingId ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button *ngIf="editingId" (click)="resetForm()" class="btn-cancel" style="padding: 8px 15px; background: #6b7280; color: white; border-radius: 6px; border: none; cursor:pointer;">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+      <h2 style="margin:0;">Listado de Cursos</h2>
+      <p class="subtitle" style="margin:0;">Visualiza y administra la oferta académica</p>
+    </div>
+  </div>
+
+  <table class="modern-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+        <th style="text-align: center;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let course of courses">
+        <td style="font-weight: 600;">{{ course.title }}</td>
+        <td style="color: #6b7280;">{{ course.description }}</td>
+        <td>
+          <span [appStatusColor]="course.status" style="padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">
+            {{ course.status | uppercase }}
+          </span>
+        </td>
+        <td style="text-align: center;">
+          <button *ngIf="userRole === 'estudiante' && course.status === 'Activo'" 
+        (click)="enroll(course)" 
+        class="btn-primary" 
+        style="padding: 6px 12px; font-size: 0.8rem; background-color: #059669;">
+        ✅ Matricularme
+      </button>
+
+      <span *ngIf="userRole === 'estudiante' && course.status !== 'Activo'" 
+            style="color: #94a3b8; font-size: 0.8rem; font-style: italic;">
+             No disponible
+      </span>
+
+          <div *ngIf="canEdit" style="display: flex; gap: 12px; justify-content: center;">
+            <button (click)="editCourse(course)" class="btn-edit-simple" title="Editar">✏️</button>
+            <button (click)="deleteCourse(course.id)" class="btn-delete-simple" title="Eliminar">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SidebarComponent } from './shared/components/sidebar/sidebar'; 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [RouterOutlet, SidebarComponent], 
+  templateUrl: './app.html', 
+  // (Deja el styleUrls si lo tenías)
 })
+// 👇 ¡Esta es la línea clave que debemos cambiar!
 export class App {
-  protected readonly title = signal('escuela-spa');
+  title = 'escuela-spa';
 }

@@ -1,0 +1,44 @@
+<div class="sidebar-wrapper">
+  <div class="brand">
+    <div class="logo-box">🎓</div>
+    <div class="brand-text">
+      <span class="title">EduManager</span>
+    </div>
+  </div>
+
+  <nav class="nav-container">
+    <div class="nav-section-title">MENÚ PRINCIPAL</div>
+    
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="icon">📊</span> Dashboard
+    </a>
+
+    <a routerLink="/cursos" routerLinkActive="active" class="nav-item">
+      <span class="icon">📚</span> Cursos
+    </a>
+
+    <a *ngIf="userRole === 'admin'" routerLink="/usuarios" routerLinkActive="active" class="nav-item">
+      <span class="icon">👥</span> Usuarios
+    </a>
+
+    <a *ngIf="userRole === 'estudiante'" routerLink="/matriculas" routerLinkActive="active" class="nav-item">
+      <span class="icon">📝</span> Matrículas
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-profile-card">
+      <div class="avatar-circle">
+        {{ userRole.charAt(0).toUpperCase() }}
+      </div>
+      <div class="user-data">
+        <span class="u-email">{{ userEmail }}</span>
+        <span class="u-role">{{ userRole | titlecase }}</span>
+      </div>
+    </div>
+    
+    <button (click)="logout()" class="btn-logout">
+      <span>🚪</span> Cerrar sesión
+    </button>
+  </div>
+</div>

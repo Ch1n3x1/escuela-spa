@@ -1,0 +1,60 @@
+{
+  "users": [
+    {
+      "email": "admin@escuela.edu",
+      "password": "123",
+      "role": "admin",
+      "id": 1
+    },
+    {
+      "email": "profe@escuela.edu",
+      "password": "123",
+      "role": "profesor",
+      "id": 2
+    },
+    {
+      "email": "Diego@escuela.edu",
+      "password": "123",
+      "role": "estudiante",
+      "id": 3
+    },
+    {
+      "email": "AnthonyPuelles@escuela.edu",
+      "password": "123",
+      "role": "estudiante",
+      "id": 4
+    },
+    {
+      "email": "Josue@escuela.edu",
+      "password": "123",
+      "role": "estudiante",
+      "id": 6
+    }
+  ],
+  "courses": [
+    {
+      "title": "Base de Datos",
+      "description": "Modelado y SQL",
+      "status": "Activo",
+      "id": 2
+    },
+    {
+      "title": "Efsrt 2: Proyecto Integración de los Componentes de las Capas de Datos, Negocio y Vista",
+      "description": "Curso avanzado de React",
+      "status": "Activo",
+      "id": 3
+    },
+    {
+      "title": "DESARROLLO DE INTERFACES 3 ",
+      "description": "Curso avanzado de Angular",
+      "status": "Inactivo",
+      "id": 4
+    },
+    {
+      "title": "Base de Datos",
+      "description": "1233333e3e434e",
+      "status": "Inactivo",
+      "id": 5
+    }
+  ]
+}

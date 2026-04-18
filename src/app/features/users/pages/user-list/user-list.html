@@ -1,0 +1,49 @@
+<div style="padding: 40px; font-family: sans-serif; max-width: 1000px; margin: 0 auto;">
+  <h2>👥 Gestión de Usuarios</h2>
+  <p>Administra los accesos y roles del personal y estudiantes.</p>
+
+  <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd;">
+    <h3 style="margin-top: 0;">{{ editingId ? 'Editar Usuario' : 'Nuevo Usuario' }}</h3>
+    
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <input type="email" [(ngModel)]="newUser.email" placeholder="Correo electrónico" style="padding: 8px; flex: 1;">
+      <input type="password" [(ngModel)]="newUser.password" placeholder="Contraseña" style="padding: 8px; flex: 1;">
+      
+      <select [(ngModel)]="newUser.role" style="padding: 8px; flex: 1;">
+        <option value="admin">Administrador</option>
+        <option value="profesor">Profesor</option>
+        <option value="estudiante">Estudiante</option>
+      </select>
+      
+      <button (click)="saveUser()" style="padding: 8px 15px; background: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px;">
+        {{ editingId ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button *ngIf="editingId" (click)="resetForm()" style="padding: 8px 15px; background: #6c757d; color: white; border: none; cursor: pointer; border-radius: 4px;">
+        Cancelar
+      </button>
+    </div>
+  </div>
+
+  <table style="width: 100%; border-collapse: collapse; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <tr style="background-color: #343a40; color: white; text-align: left;">
+      <th style="padding: 15px;">ID</th>
+      <th style="padding: 15px;">Correo Electrónico</th>
+      <th style="padding: 15px;">Rol en el Sistema</th>
+      <th style="padding: 15px;">Acciones</th>
+    </tr>
+    
+    <tr *ngFor="let user of users" style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 15px;">{{ user.id }}</td>
+      <td style="padding: 15px;">{{ user.email }}</td>
+      
+      <td style="padding: 15px; font-weight: bold; color: #495057;">
+        {{ user.role | roleFormat }}
+      </td>
+      
+      <td style="padding: 15px; display: flex; gap: 10px;">
+        <button (click)="editUser(user)" style="padding: 5px 10px; background: #ffc107; border: none; border-radius: 4px; cursor: pointer;">✏️</button>
+        <button (click)="deleteUser(user.id)" style="padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">🗑️</button>
+      </td>
+    </tr>
+  </table>
+</div>

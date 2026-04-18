@@ -1,0 +1,14 @@
+.btn-edit-simple, .btn-delete-simple {
+  background: #f3f4f6;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-edit-simple:hover { background-color: #fef3c7; transform: scale(1.1); }
+.btn-delete-simple:hover { background-color: #fee2e2; transform: scale(1.1); }
